@@ -1,0 +1,48 @@
+{
+  "name": "memecoin-launchpad-tracker",
+  "version": "1.0.0",
+  "description": "New coins from every Solana launchpad in one feed: pump.fun, LetsBonk, Bags, Believe, Moonshot, Meteora, Jup Studio and more, or just one. CLI and Node library. Powered by memecoinapi.com.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "bin": {
+    "memecoin-launchpad-tracker": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "cli.js",
+    "lib"
+  ],
+  "scripts": {
+    "test": "node --test test/run.test.js"
+  },
+  "keywords": [
+    "memecoin",
+    "solana",
+    "pumpfun",
+    "pump-fun",
+    "crypto",
+    "memecoin-api",
+    "solana-api",
+    "nodejs",
+    "cli",
+    "web3",
+    "launchpad",
+    "letsbonk",
+    "bags",
+    "believe",
+    "moonshot",
+    "meteora",
+    "new-tokens",
+    "pumpfun-api"
+  ],
+  "homepage": "https://memecoinapi.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blixtrade/memecoin-launchpad-tracker.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

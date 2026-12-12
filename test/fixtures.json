@@ -1,0 +1,63 @@
+{
+  "recent": {
+    "coins": [
+      {
+        "mint": "FuCAhwAYh3pVXfo7ZhPCX7P5S9swqBdqkAEL716wpump",
+        "name": "GTA",
+        "symbol": "GTA",
+        "price_usd": 0.000001978699666431142,
+        "market_cap_usd": 1979,
+        "liquidity_usd": null,
+        "volume_24h_usd": 11,
+        "price_change_1h_pct": null,
+        "price_change_24h_pct": null,
+        "holders": null,
+        "launchpad": "pump.fun",
+        "graduated": false,
+        "created_at": "2026-11-28T20:33:47Z",
+        "image": "https://ipfs.io/ipfs/bafkreifrreufy3eu5ju2bfkhoz4sid7a4hklyjelsbunxdeb7cwpewuxgi",
+        "organic_score": 0
+      },
+      {
+        "mint": "3QTyGFq6DenztYaGh9UFqQ5NujJJLCP4ppW11Cytpump",
+        "name": "USMS",
+        "symbol": "USMS",
+        "price_usd": 0.000001984877951152694,
+        "market_cap_usd": 1985,
+        "liquidity_usd": null,
+        "volume_24h_usd": 17,
+        "price_change_1h_pct": null,
+        "price_change_24h_pct": null,
+        "holders": 3,
+        "launchpad": "pump.fun",
+        "graduated": false,
+        "created_at": "2026-11-28T20:33:47Z",
+        "image": "https://ipfs.io/ipfs/bafkreig7add73pp2uzpjcntpclco3ys23jpg3lsewdrjug5vmqqnodnmma",
+        "organic_score": 0
+      },
+      {
+        "mint": "9rYasXP8MxL3rwjvaRQeYSvg6pyxFid6FUCAs5jLpump",
+        "name": "Ultra Positive",
+        "symbol": "UP",
+        "price_usd": 0.000001973428852016405,
+        "market_cap_usd": 1973,
+        "liquidity_usd": 2117,
+        "volume_24h_usd": 5,
+        "price_change_1h_pct": null,
+        "price_change_24h_pct": null,
+        "holders": 3,
+        "launchpad": "pump.fun",
+        "graduated": false,
+        "created_at": "2026-11-28T20:33:46Z",
+        "image": "https://ipfs.io/ipfs/bafkreicdbjk3plcazabgeklbzwrhcgjhfuw3cdobmgejf5edbreh6z2xv4",
+        "organic_score": 0
+      }
+    ],
+    "count": 5,
+    "launchpads_seen": [
+      "pump.fun",
+      "met-dbc"
+    ],
+    "source": "Jupiter's public token API. Jupiter's newest-coins list holds about the last 30 coins it saw."
+  }
+}
