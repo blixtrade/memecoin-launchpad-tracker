@@ -13,6 +13,10 @@ export const view = (d) => table(d.coins || [], [
 ]);
 
 export async function run(args) {
-  const data = await recent({ launchpad: args._[0], limit: Number(args.limit) || 20 });
+  const launchpad = args._[0];
+  if (launchpad !== undefined && !PADS.includes(launchpad)) throw new Error(`Unknown launchpad "${launchpad}". Valid launchpads: ${PADS.join(', ')}`);
+  const limit = args.limit === undefined ? 20 : Number(args.limit);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new Error('--limit must be an integer between 1 and 50');
+  const data = await recent({ launchpad, limit });
   return { data, text: view(data) };
 }

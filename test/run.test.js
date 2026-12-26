@@ -62,3 +62,17 @@ test('an API error comes through with its message', async () => {
   await assert.rejects(run(cases[0].args), /Out of credit/);
   globalThis.fetch = f;
 });
+
+test('unknown launchpad fails before any request', async () => {
+  calls = [];
+  await assert.rejects(run({ _: ['nope'] }), /Unknown launchpad "nope"\. Valid launchpads:.*pumpfun/);
+  assert.equal(calls.length, 0);
+});
+
+for (const limit of ['0', '51', 'abc', '2.5']) {
+  test(`invalid --limit ${limit} fails before any request`, async () => {
+    calls = [];
+    await assert.rejects(run({ _: [], limit }), /--limit must be an integer between 1 and 50/);
+    assert.equal(calls.length, 0);
+  });
+}
