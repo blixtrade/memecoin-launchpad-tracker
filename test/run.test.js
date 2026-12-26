@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { run, API } from '../index.js';
+import { run, csv, API } from '../index.js';
 
 const fx = JSON.parse(readFileSync(new URL('./fixtures.json', import.meta.url), 'utf8'));
 const routes = {
@@ -61,4 +61,15 @@ test('an API error comes through with its message', async () => {
   globalThis.fetch = async () => new Response(JSON.stringify({ error: { message: 'Out of credit', code: 'insufficient_credit' } }), { status: 402 });
   await assert.rejects(run(cases[0].args), /Out of credit/);
   globalThis.fetch = f;
+});
+
+test('csv escapes commas, quotes and newlines', () => {
+  const out = csv({ coins: [{ launchpad: 'pumpfun', symbol: 'A,"B"\nC', market_cap_usd: 1, holders: 2, graduated: false, created_at: '2026-01-01', mint: 'm' }] });
+  assert.equal(out.split('\n')[0], 'launchpad,symbol,market_cap_usd,holders,graduated,created_at,mint');
+  assert.ok(out.includes('"A,""B""\nC"'));
+});
+
+test('--csv returns csv text', async () => {
+  const out = await run({ _: [], csv: true });
+  assert.ok(out.text.startsWith('launchpad,symbol,'));
 });
