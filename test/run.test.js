@@ -62,3 +62,21 @@ test('an API error comes through with its message', async () => {
   await assert.rejects(run(cases[0].args), /Out of credit/);
   globalThis.fetch = f;
 });
+
+test('filters graduated and min-mcap, rejects invalid', async () => {
+  const coins = [
+    { symbol: 'A', graduated: true, market_cap_usd: 50000 },
+    { symbol: 'B', graduated: false, market_cap_usd: 90000 },
+    { symbol: 'C', graduated: true, market_cap_usd: 100 },
+    { symbol: 'D', graduated: true },
+  ];
+  const f = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: { coins } }), { status: 200, headers: { 'content-type': 'application/json' } });
+  try {
+    assert.deepEqual((await run({ _: [], 'only-graduated': true })).data.coins.map((c) => c.symbol), ['A', 'C', 'D']);
+    assert.deepEqual((await run({ _: [], 'min-mcap': '10000' })).data.coins.map((c) => c.symbol), ['A', 'B']);
+    assert.deepEqual((await run({ _: [], 'only-graduated': true, 'min-mcap': 10000 })).data.coins.map((c) => c.symbol), ['A']);
+    await assert.rejects(run({ _: [], 'min-mcap': 'abc' }), /--min-mcap/);
+    await assert.rejects(run({ _: [], 'min-mcap': -1 }), /--min-mcap/);
+  } finally { globalThis.fetch = f; }
+});
