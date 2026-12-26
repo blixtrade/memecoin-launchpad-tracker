@@ -13,9 +13,10 @@ export const view = (d) => table(d.coins || [], [
 ]);
 
 export async function run(args) {
+  const graduatedOnly = Boolean(args['only-graduated'] || args['graduated-only']);
   const minMcap = args['min-mcap'] === undefined ? undefined : Number(args['min-mcap']);
   if (minMcap !== undefined && (!Number.isFinite(minMcap) || minMcap < 0)) throw new Error('--min-mcap must be a non-negative number');
   const data = await recent({ launchpad: args._[0], limit: Number(args.limit) || 20 });
-  if (args['only-graduated'] || minMcap !== undefined) data.coins = (data.coins || []).filter((c) => (!args['only-graduated'] || c.graduated === true) && (minMcap === undefined || (c.market_cap_usd ?? 0) >= minMcap));
+  if (graduatedOnly || minMcap !== undefined) data.coins = (data.coins || []).filter((c) => (!graduatedOnly || c.graduated === true) && (minMcap === undefined || (c.market_cap_usd ?? 0) >= minMcap));
   return { data, text: view(data) };
 }
