@@ -2,7 +2,7 @@ import { call, addr, API, KEY_URL, MemecoinApiError } from './lib/client.js';
 import { usd, pct, num, short, ago, yes, table } from './lib/format.js';
 export { API, KEY_URL, MemecoinApiError };
 export const PADS = ['pumpfun', 'letsbonk', 'bags', 'believe', 'moonshot', 'boop', 'jupstudio', 'meteora-dbc', 'launchlab', 'heaven', 'virtuals', 'stonkfun', 'float', 'mayhem'];
-export const USAGE = 'Usage: memecoin-launchpad-tracker [launchpad] [--limit 20] [--json]\nLaunchpads: ' + PADS.join(', ');
+export const USAGE = 'Usage: memecoin-launchpad-tracker [launchpad] [--limit 20] [--json] [--list-pads]\nLaunchpads: ' + PADS.join(', ');
 
 /** The newest coins on every launchpad, or one. */
 export const recent = ({ launchpad, limit = 20, ...o } = {}) => call('/v1/memecoin/recent', { ...o, query: { launchpad, limit } });
@@ -13,6 +13,7 @@ export const view = (d) => table(d.coins || [], [
 ]);
 
 export async function run(args) {
+  if (args['list-pads']) return { data: { launchpads: PADS }, text: PADS.join('\n') };
   const data = await recent({ launchpad: args._[0], limit: Number(args.limit) || 20 });
   return { data, text: view(data) };
 }
