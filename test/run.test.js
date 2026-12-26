@@ -62,3 +62,11 @@ test('an API error comes through with its message', async () => {
   await assert.rejects(run(cases[0].args), /Out of credit/);
   globalThis.fetch = f;
 });
+
+test('--list-pads prints pads without any request', async () => {
+  calls = [];
+  const out = await run({ _: [], 'list-pads': true });
+  assert.equal(calls.length, 0);
+  assert.ok(out.text.includes('pumpfun'));
+  assert.deepEqual(out.data.launchpads, out.text.split('\n'));
+});
