@@ -3,8 +3,12 @@ import { parse } from './lib/args.js';
 import { run, USAGE } from './index.js';
 import { runDemo } from './lib/demo.js';
 import { styleOutput } from './lib/format.js';
+import { createRequire } from 'node:module';
+
+const { version } = createRequire(import.meta.url)('./package.json');
 
 const args = parse(process.argv.slice(2));
+if (args.version || args.v) { console.log(version); process.exit(0); }
 if (args.help || args.h) {
   console.log(USAGE + '\n\nFlags: --demo (offline sample, no key)  --json  --no-color  --key <key>\nNeeds MEMECOINAPI_KEY for live queries (https://memecoinapi.com/keys).');
   process.exit(0);
