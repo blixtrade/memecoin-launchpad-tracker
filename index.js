@@ -18,7 +18,7 @@ export const csv = (d) => [['launchpad','symbol','market_cap_usd','holders','gra
 export async function run(args) {
   if (args['list-pads']) return { data: { launchpads: PADS }, text: PADS.join('\n') };
   const launchpad = args._[0];
-  if (launchpad !== undefined && !PADS.includes(launchpad)) throw new Error(`Unknown launchpad "${launchpad}". Valid launchpads: ${PADS.join(', ')}`);
+  if (launchpad !== undefined && !launchpad.startsWith('-') && !PADS.includes(launchpad)) throw new Error(`Unknown launchpad "${launchpad}". Valid launchpads: ${PADS.join(', ')}`);
   const limit = args.limit === undefined ? 20 : Number(args.limit);
   if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new Error('--limit must be an integer between 1 and 50');
   const graduatedOnly = Boolean(args['only-graduated'] || args['graduated-only']);
