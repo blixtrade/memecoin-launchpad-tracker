@@ -1,6 +1,6 @@
 {
   "name": "memecoin-launchpad-tracker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "New coins from every Solana launchpad in one feed: pump.fun, LetsBonk, Bags, Believe, Moonshot, Meteora, Jup Studio and more, or just one. CLI and Node library. Powered by memecoinapi.com.",
   "type": "module",
   "main": "index.js",
