@@ -17,10 +17,14 @@ export const csv = (d) => [['launchpad','symbol','market_cap_usd','holders','gra
 
 export async function run(args) {
   if (args['list-pads']) return { data: { launchpads: PADS }, text: PADS.join('\n') };
+  const launchpad = args._[0];
+  if (launchpad !== undefined && !PADS.includes(launchpad)) throw new Error(`Unknown launchpad "${launchpad}". Valid launchpads: ${PADS.join(', ')}`);
+  const limit = args.limit === undefined ? 20 : Number(args.limit);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 50) throw new Error('--limit must be an integer between 1 and 50');
   const graduatedOnly = Boolean(args['only-graduated'] || args['graduated-only']);
   const minMcap = args['min-mcap'] === undefined ? undefined : Number(args['min-mcap']);
   if (minMcap !== undefined && (!Number.isFinite(minMcap) || minMcap < 0)) throw new Error('--min-mcap must be a non-negative number');
-  const data = await recent({ launchpad: args._[0], limit: Number(args.limit) || 20 });
+  const data = await recent({ launchpad, limit });
   if (graduatedOnly || minMcap !== undefined) data.coins = (data.coins || []).filter((c) => (!graduatedOnly || c.graduated === true) && (minMcap === undefined || (c.market_cap_usd ?? 0) >= minMcap));
   return { data, text: args.csv ? csv(data) : view(data) };
 }
